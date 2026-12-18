@@ -2,7 +2,7 @@
 
 **WOBKEY Crush 80 RGB 旗舰版的非官方 Windows 配置工具。** 通过 USB 或 2.4G 修改键位、编排宏、调整灯光、测试按键和备份配置。基于 Tauri 2、Rust 和 React，内置设备定义，日常使用无需启动浏览器或本地服务器。
 
-[下载 1.00.0 源码](https://github.com/952126570/KeyPulse-Crush80/archive/refs/tags/v1.00.0.zip) · [从源码构建](docs/BUILD.md) · [更新记录](CHANGELOG.md) · [GitHub Releases](https://github.com/952126570/KeyPulse-Crush80/releases)
+**1.00.0 · Windows x64**　[下载安装版](https://github.com/952126570/KeyPulse-Crush80/releases/download/v1.00.0/KeyPulse-1.00.0-x64-Setup.exe) · [下载便携版](https://github.com/952126570/KeyPulse-Crush80/releases/download/v1.00.0/KeyPulse-win32-x64-1.00.0.zip) · [对应源码](https://github.com/952126570/KeyPulse-Crush80/releases/download/v1.00.0/KeyPulse-1.00.0-source.zip) · [发行说明](https://github.com/952126570/KeyPulse-Crush80/releases/tag/v1.00.0) · [更新记录](CHANGELOG.md)
 
 ![KeyPulse 的键位映射界面，显示四层布局、白色键帽和下方的键位编辑区](docs/screenshots/keymap.png)
 
@@ -18,14 +18,17 @@ USB 和 2.4G 下暂时无法可靠读取电量。接收器的版本只属于接�
 
 ## 第一次使用
 
-下载源码后，按[构建指南](docs/BUILD.md)运行 `npm run installer`，可生成安装程序和便携目录。GitHub 自动生成的源码压缩包不含预编译程序。
-
 1. 准备 **Windows 10 或 11 x64** 和 Microsoft Edge WebView2 Runtime。升级前先从系统托盘退出旧版。安装版只写入当前用户目录，无需管理员权限。便携版请完整解压，保留 `WebView2Loader.dll`，运行 `KeyPulse.exe`。
 2. 接上 USB 数据线并切换到有线模式，或插入接收器并切到 2.4G。确认键盘可以打字，再打开 KeyPulse，检查右上角的连接方式。只检测到接收器时，请先唤醒键盘。
 3. 打开「配置备份」，先保存当前配置。导出的文件可能含明文宏，请妥善保管。分享前移除宏内容和个人信息。
 4. 在「键位映射」选择层和按键，指定新功能，点「查看更改」核对后再点「应用到键盘」。灯光页调整模式、亮度或速度会直接应用。
 
-**文件校验**　默认本地构建未做 Windows 代码签名。若使用 Releases 中的预编译程序，请用 `Get-FileHash -Algorithm SHA256 文件路径` 核对同版校验清单。摘要只能核对文件完整性，无法代替发布者签名。
+**下载校验**　本版安装程序和主程序未做 Windows 代码签名，Windows 可能提示发布者未知。请在下载目录打开 PowerShell，按下载的文件选择一条命令，将结果与 [SHA256SUMS.txt](https://github.com/952126570/KeyPulse-Crush80/releases/download/v1.00.0/SHA256SUMS.txt) 中对应文件的摘要比较。摘要可用于核对文件完整性，无法代替发布者签名。
+
+```powershell
+Get-FileHash .\KeyPulse-1.00.0-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\KeyPulse-win32-x64-1.00.0.zip -Algorithm SHA256
+```
 
 ## 常用操作
 
