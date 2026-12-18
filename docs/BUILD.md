@@ -4,7 +4,9 @@
 
 ## 本地构建与验证
 
-使用 Windows x64、Node.js 24、npm、Rust stable 和对应 Windows 编译工具链。GNU 工具链需要 MinGW-w64 的 gcc 和 windres，若项目路径含中文，建议为 CARGO_TARGET_DIR 选择纯英文目录。
+使用 Windows x64、Node.js 24.11.1（自带 npm 11.6.2）、Rust stable 和对应 Windows 编译工具链。GNU 工具链需要 MinGW-w64 的 gcc 和 windres，若项目路径含中文，建议为 CARGO_TARGET_DIR 选择纯英文目录。
+
+1.00.0 的源码包已用上述版本独立重建。npm 11.21.3 会在根目录的 `npm ci` 中报告可选的 WASM 依赖 `@emnapi/core`、`@emnapi/runtime` 缺少锁定记录。若遇到该错误，请用 `node -v` 和 `npm -v` 核对版本，使用与持续集成相同的工具链。
 
 ```powershell
 npm ci --ignore-scripts

@@ -57,7 +57,7 @@ Get-FileHash .\KeyPulse-win32-x64-1.00.0.zip -Algorithm SHA256
 
 ## 开发与贡献
 
-在 Windows x64 上准备 Node.js 24、npm、Rust stable 及对应的 Windows 编译工具链。从仓库根目录执行以下命令。
+在 Windows x64 上准备 Node.js 24.11.1（自带 npm 11.6.2）、Rust stable 及对应的 Windows 编译工具链。从仓库根目录执行以下命令。
 
 ```powershell
 npm ci --ignore-scripts
