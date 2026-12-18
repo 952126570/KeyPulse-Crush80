@@ -1,0 +1,220 @@
+html,
+body {
+  height: 100%;
+}
+.configure-tooltip {
+  font-size: 20px !important;
+  background-color: rgba(255, 255, 255, 0.4);
+}
+body {
+  position: relative;
+  color: white;
+  background-color: #232c39;
+  font-family: 'Fira Sans', Helvetica, Helvetica Neue, Arial, serif;
+  font-weight: 300;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+button {
+  font-family: 'Fira Sans', Helvetica, Helvetica Neue, Arial, serif;
+  font-weight: 300;
+}
+h2 {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: bold;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+p {
+  font-size: 24px;
+}
+li {
+  list-style: none;
+}
+a {
+  color: white;
+  opacity: 0.75;
+  text-decoration: none;
+}
+a:hover {
+  opacity: 1;
+  text-decoration: none;
+  cursor: pointer;
+}
+:root {
+  --color_error: #d15e5e;
+  --color_light-grey: #d9d9d9;
+  --color_medium-grey: #707070;
+
+  --color_dark-grey: #414141;
+  --color_light-jet: #222;
+  --color_jet: #1d1b1b;
+  --color_warm-white: #fffbfb;
+  --color_tinge: #c7c3c3;
+  --color_tinge-light: #ebe4e4;
+  --color_tinge-dark: #796c6c;
+  --box-shadow-keycap: inset -1px -1px 0 rgb(0 0 0 / 20%),
+    inset 1px 1px 0 rgb(255 255 255 / 20%);
+  --box-shadow-keyboard: var(--box-shadow-keycap);
+
+}
+
+html[data-theme-mode='dark'] {
+  --color_label: var(--color_medium-grey);
+  --color_label-highlighted: var(--color_light-grey);
+  --color_error: var(--color_error);
+  --border_color_icon: var(--color_medium-grey);
+  --border_color_cell: var(--color_dark-grey);
+  --bg_icon: var(--color_medium-grey);
+  --bg_icon-highlighted: var(--color_light-grey);
+  --color_icon-highlighted: var(--color_jet);
+  --bg_menu: var(--color_light-jet);
+  --color_control: var(--color_dark-grey);
+  --bg_control: var(--color_dark-grey);
+  --bg_outside-accent: var(--color_dark-grey);
+  --bg_control_disabled: var(--color_dark-grey);
+  --bg_control-highlighted: var(--color_light-grey);
+  --bg_gradient: linear-gradient(var(--color_jet), var(--color_light-jet));
+  --bg_control-disabled: transparent;
+}
+html[data-theme-mode='light'] {
+  --color_label: var(--color_medium-grey);
+  --color_label-highlighted: var(--color_light-jet);
+  --color_error: var(--color_error);
+  --border_color_icon: var(--color_medium-grey);
+  --border_color_cell: var(--color_tinge-dark);
+  --bg_icon: var(--color_medium-grey);
+  --bg_icon-highlighted: var(--color_light-jet);
+  --color_icon-highlighted: var(--color_tinge-light);
+  --bg_menu: var(--color_tinge-light);
+  --color_control: var(--color_tinge-light);
+  --color_control-disabled: var(--color_tinge-light);
+  --bg_control: var(--color_tinge);
+  --bg_outside-accent: var(--color_tinge-light);
+  --bg_control-highlighted: var(--color_warm-white);
+  --bg_control-disabled: transparent;
+  --bg_gradient: linear-gradient(
+    var(--color_tinge-light),
+    var(--color_warm-white)
+  );
+}
+
+/* Nord UI palette (https://www.nordtheme.com/docs/colors-and-palettes).
+   Applied for the NORD keycap theme in both modes; all pairs checked for WCAG AA
+   (4.5:1 text, 3:1 icons/borders). */
+html[data-theme-family='nord'][data-theme-mode='dark'] {
+  --color_label: #b8c4d8;
+  --color_label-highlighted: #eceff4;
+  --color_button: #b8c4d8;
+  --border_color_icon: #97a4bc;
+  --border_color_cell: #97a4bc;
+  --bg_icon: #b8c4d8;
+  --bg_icon-highlighted: #eceff4;
+  --color_icon-highlighted: #2e3440;
+  --color_icon_highlighted: #2e3440;
+  --bg_menu: #3b4252;
+  --color_control: #434c5e;
+  --bg_control: #434c5e;
+  --bg_outside-accent: #434c5e;
+  --bg_control_disabled: #434c5e;
+  --bg_control-highlighted: #d8dee9;
+  --color_control-highlighted: #2e3440;
+  --color_dark_grey: #434c5e;
+  --color_error: #f5b0b7;
+  --color_warning: #ebcb8b;
+  --color_icon-top: #eceff4;
+  --color_icon-idle: #b8c4d8;
+  --color_accent: #94ccdc;
+  --color_inside-accent: #2e3440;
+  --bg_gradient: linear-gradient(#2e3440, #3b4252);
+  --gradient: var(--bg_gradient);
+}
+html[data-theme-family='nord'][data-theme-mode='light'] {
+  --color_label: #4c566a;
+  --color_label-highlighted: #2e3440;
+  --color_button: #4c566a;
+  --border_color_icon: #6b7790;
+  --border_color_cell: #6b7790;
+  --bg_icon: #4c566a;
+  --bg_icon-highlighted: #2e3440;
+  --color_icon-highlighted: #eceff4;
+  --color_icon_highlighted: #eceff4;
+  --bg_menu: #e5e9f0;
+  --color_control: #e5e9f0;
+  --color_control-disabled: #e5e9f0;
+  --bg_control: #d8dee9;
+  --bg_outside-accent: #e5e9f0;
+  --bg_control-highlighted: #eceff4;
+  --color_control-highlighted: #2e3440;
+  --color_dark_grey: #d8dee9;
+  --color_error: #a63a47;
+  --color_warning: #7a5a00;
+  --color_icon-top: #2e3440;
+  --color_icon-idle: #4c566a;
+  --color_accent: #34627f;
+  --color_inside-accent: #eceff4;
+  --bg_gradient: linear-gradient(#e5e9f0, #eceff4);
+  --gradient: var(--bg_gradient);
+}
+html[data-theme-family='nord'][data-theme-mode='dark'] body,
+html[data-theme-family='nord'][data-theme-mode='dark'] h2,
+html[data-theme-family='nord'][data-theme-mode='dark'] a {
+  color: #eceff4;
+}
+html[data-theme-family='nord'][data-theme-mode='light'] body,
+html[data-theme-family='nord'][data-theme-mode='light'] h2,
+html[data-theme-family='nord'][data-theme-mode='light'] a {
+  color: #2e3440;
+}
+html[data-theme-family='nord'] a {
+  opacity: 1;
+}
+
+#root {
+  background: var(--bg_gradient);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+@keyframes border-glow {
+  0% {
+    border: 2px dashed var(--color_accent);
+  }
+  50% {
+    border: 2px dashed var(--border_color_icon);
+  }
+  100% {
+    border: 2px dashed var(--color_accent);
+  }
+}
+@keyframes roll {
+  0% {
+    transform:  translate3d(-50px, 0px, 0) rotate(-30deg);
+  }
+  100% {
+    transform:   translate3d(50px, 0px, 0) rotate(30deg);
+  }
+}
+@keyframes text-glow {
+  0% {
+    stroke: var(--color_accent);
+  }
+  50% {
+    stroke: var(--color_label);
+  }
+  100% {
+    stroke: var(--color_accent);
+  }
+}
+
+@keyframes select-glow {
+  0% {
+    filter: brightness(0.75);
+  }
+  100% {
+    filter: brightness(1.25);
+  }
+}

@@ -1,0 +1,878 @@
+/* Shared desktop palette. Physical key materials deliberately ignore the theme. */
+.c80 {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --card: #fff;
+  --ink: #202336;
+  --dim: #626b80;
+  --line: #dfe3ed;
+  --accent: #5544d8;
+  --action: #5846df;
+  --soft: #eeebff;
+  --rail: #fcfcfe;
+  --well: #f4f5fa;
+  --shadow: #25365815;
+  --edge: #a8b3c7;
+  --base: #cbd3e1;
+  --key: white;
+  --on-action: white;
+  --glint: #ffffffd9;
+  --ambient: #9b94ed20;
+  --test-outline: #605cdb;
+  --down-top: #7385df;
+  --down-bottom: #3d4fa9;
+  --up-top: #e5eaff;
+  --up-bottom: #c1ccf8;
+  --up-ink: #2c387c;
+  --selected-top: #826ff7;
+  --selected-bottom: #5946df;
+  --selected-side: #4234ad;
+  --selected-rim: #baaaff80;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.45 'Segoe UI Variable',
+    'Microsoft YaHei UI',
+    sans-serif;
+  letter-spacing: normal;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.c80.dark {
+  color-scheme: dark;
+  --bg: #101116;
+  --card: #1b1d25;
+  --rail: #15161d;
+  --well: #14151c;
+  --ink: #f2f3fa;
+  --dim: #a6abbe;
+  --line: #2e313e;
+  --accent: #b8afff;
+  --soft: #332e55;
+  --action: #6251e7;
+  --shadow: #0003;
+  --glint: #ffffff0c;
+  --ambient: #8876ff14;
+}
+/* One continuous backdrop keeps navigation and the work area visually connected. */
+.c80[data-theme='miku'] {
+  --bg: #edf7fc;
+  --rail: transparent;
+  --ink: #14384e;
+  --dim: #486578;
+  --line: #d2e5ed;
+  --well: #f1f7fb;
+  --soft: #dbf6f5;
+  --accent: #006b79;
+  --action: #006f81;
+  --pink: #f63580;
+  --focus-ink: #a41551;
+  --ambient: #2ec9d923;
+  --shadow: #185e8726;
+  --test-outline: #017b9f;
+  --down-top: #137fa3;
+  --down-bottom: #00577b;
+  --up-top: #ddfaf9;
+  --up-bottom: #a0e7ed;
+  --up-ink: #005566;
+}
+.c80[data-theme='miku'] .studio-shell {
+  background:
+    radial-gradient(ellipse 57% 77% at 2% 96%, #b9f4f080, transparent 72%),
+    linear-gradient(176deg, transparent, #f2faffb8 37%, #eef6fc 83%),
+    linear-gradient(114deg, #79e6d5 0%, #95e4f7 42%, #a7ccff 83%, #c8ccff);
+}
+.c80[data-theme='miku'] .studio-shell aside {
+  --dim: #244b60;
+  --soft: #ffffff70;
+  color: #0d364e;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  isolation: isolate;
+  padding-inline: clamp(10px, 1.25vw, 20px) 0;
+  gap: 6px;
+}
+.c80[data-theme='miku'] .studio-shell aside::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: auto 0 72px;
+  height: min(29vh, 232px);
+  background: url('./miku-wave.svg') left center / 100% auto no-repeat;
+  mask-image: linear-gradient(90deg, #000 55%, transparent);
+}
+@media (max-height: 600px) {
+  .c80[data-theme='miku'] .studio-shell aside::after {
+    display: none;
+  }
+}
+.c80[data-theme='miku'] .studio-shell .brand {
+  margin-bottom: -6px;
+  padding-left: 8px;
+  gap: 9px;
+  letter-spacing: -0.55px;
+}
+.c80[data-theme='miku'] .studio-shell .brand img {
+  filter: drop-shadow(0 2px 4px #087b9333);
+}
+.c80[data-theme='miku'] .studio-shell aside button {
+  min-height: 45px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+.c80[data-theme='miku'] .studio-shell aside button.on {
+  color: #005e6f;
+  background: #fffffff2;
+  box-shadow:
+    inset 0 0 0 1px white,
+    0 4px 14px -5px #11678b3b;
+}
+.c80[data-theme='miku'] .studio-shell aside button.on::before {
+  display: none;
+}
+.c80[data-theme='miku'] .studio-shell aside button.on svg {
+  color: #008595;
+}
+.c80[data-theme='miku']
+  .studio-shell
+  header
+  :is(.theme, .profileHubButton:not(.recommended), .c80-status) {
+  border-color: #ffffffd6;
+  background: #ffffffba;
+  color: #20465b;
+  box-shadow: 0 2px 6px -2px #126b8a23;
+}
+.c80[data-theme='miku']
+  .studio-shell
+  header
+  :is(.theme, .profileHubButton):enabled:hover {
+  background: white;
+}
+.c80[data-theme='miku'] .studio-shell .surface {
+  border-color: #ffffffdc;
+  box-shadow:
+    0 1px 3px #1257690b,
+    0 12px 30px -14px #0c658337;
+}
+.c80[data-theme='miku'] .studio-shell :is(.keyboard, .lightBoard, .testPage) {
+  background: linear-gradient(153deg, #fff 46%, #f4fbff);
+}
+.c80[data-theme='miku']
+  .studio-shell
+  :is(nav.c80-tools, .settingsNav, .lightLibrary nav, .testPage nav)
+  button.on {
+  color: white;
+  background: linear-gradient(115deg, #007c81, #006987);
+  box-shadow: 0 2px 5px #00788126;
+  font-weight: 650;
+}
+.c80[data-theme='miku'] .studio-shell .layerActions button {
+  color: var(--accent);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px #bddfe3;
+}
+.c80[data-theme='miku'] .studio-shell .layerActions button:enabled:hover {
+  background: var(--soft);
+}
+.c80[data-theme='miku'] .studio-shell .tabs button.on {
+  color: var(--accent);
+  background: transparent;
+  font-weight: 700;
+}
+.c80[data-theme='miku'] .studio-shell .tabs button.on::before {
+  content: '';
+  position: absolute;
+  inset: auto 18% 0;
+  height: 3px;
+  border-radius: 3px;
+  background: #1ab9b4;
+}
+.c80[data-theme='miku'] .studio-shell .tabs label {
+  background: var(--well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.c80[data-theme='miku'] .studio-shell .edit .choices button.on,
+.c80[data-theme='miku'] .studio-shell .effectGrid button[aria-pressed='true'] {
+  color: var(--focus-ink);
+  background: #fff3f8;
+  border-color: #ee4785;
+  font-weight: 650;
+}
+.c80[data-theme='miku'] .studio-shell .selection h2::before {
+  content: '';
+  display: inline-block;
+  height: 0.83em;
+  width: 4px;
+  margin-right: 9px;
+  vertical-align: -0.02em;
+  background: var(--pink);
+  border-radius: 3px;
+}
+.c80[data-theme='miku'] .studio-shell .draftDot {
+  background: var(--pink);
+}
+/* Draw the selection above the original keycap, including dark accent keys. */
+.c80[data-theme='miku']
+  .keyboard
+  .case
+  button[data-cap][aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: -1px;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 2.5px var(--pink),
+    0 0 0 1px #ffffffda;
+}
+.c80[data-theme='miku']
+  .studio-shell
+  .keyboard
+  .case
+  button[data-cap][aria-pressed='true']:hover:not([data-drop]) {
+  outline-offset: 2px;
+}
+.c80[data-theme='miku']
+  .studio-shell
+  .lightLibrary
+  .effectGrid
+  button:not([aria-pressed='true'], .editPreset) {
+  background: #f5f9fc;
+  border-color: #e2eef3;
+}
+.c80[data-theme='miku']
+  .studio-shell
+  .lightLibrary
+  .effectGrid
+  button:enabled:hover:not([aria-pressed='true'], .editPreset) {
+  background: var(--soft);
+  border-color: #72c9c8;
+}
+@media (min-width: 1150px) {
+  .c80[data-theme='miku'] .studio-shell .lightLibrary .effectGrid button {
+    font-size: 14px;
+  }
+}
+
+.c80 * {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--dim) 38%, transparent) transparent;
+}
+.c80 .studio-shell {
+  grid-template-columns: clamp(144px, 13vw, 192px) minmax(0, 1fr);
+  background: radial-gradient(
+    ellipse 72% 56% at 78% -12%,
+    var(--ambient),
+    transparent
+  );
+}
+.c80 .studio-shell aside {
+  background:
+    linear-gradient(165deg, var(--ambient), transparent 33%), var(--rail);
+  box-shadow: inset -1px 0 var(--glint);
+  padding-inline: 12px;
+  gap: 5px;
+}
+.c80 .studio-shell .brand {
+  font:
+    730 20px 'Segoe UI Variable',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -0.8px;
+  gap: 8px;
+  padding-left: 8px;
+  margin-bottom: 10px;
+  min-height: clamp(64px, 9vh, 88px);
+}
+.c80 .studio-shell .brand img {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 4px 8px #0a91892e);
+}
+.c80 .studio-shell aside button {
+  padding: 12px 14px;
+  gap: 12px;
+  min-height: 44px;
+  border-radius: 10px;
+}
+.c80 .studio-shell aside button svg {
+  margin: 0;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+}
+.c80 .studio-shell aside button.on {
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--accent) 12%, var(--soft)),
+    var(--soft)
+  );
+  box-shadow:
+    inset 0 1px var(--glint),
+    inset 0 0 0 1px var(--ambient),
+    0 3px 8px -4px var(--shadow);
+  color: var(--accent);
+}
+.studio-shell aside button.on::before {
+  content: '';
+  width: 3px;
+  height: 17px;
+  background: var(--accent);
+  position: absolute;
+  left: 0;
+  border-radius: 0 3px 3px 0;
+}
+.c80 .studio-shell main {
+  padding-inline: clamp(18px, 2.15vw, 36px);
+}
+.c80 .studio-shell header {
+  gap: 12px;
+  height: clamp(64px, 9vh, 88px);
+}
+.c80 .studio-shell header h1 {
+  font-size: 23px;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+.c80 .studio-shell h2 {
+  font-size: 17px;
+  letter-spacing: 0;
+  font-weight: 650;
+}
+.deviceIdentity {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+.deviceIdentity .crumb {
+  font-weight: 650;
+  letter-spacing: -0.25px;
+}
+.c80 .studio-shell .c80-status {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--dim);
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.c80-status i {
+  box-shadow: 0 0 0 3px #22bb8317;
+  width: 6px;
+  height: 6px;
+}
+.c80 .studio-shell header .theme {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--dim);
+  font-size: 15px;
+}
+.c80 .theme svg {
+  margin: 0;
+}
+.c80 .studio-shell .surface {
+  border-radius: 14px;
+  background-image: linear-gradient(155deg, var(--glint), transparent 38%);
+  box-shadow:
+    inset 0 1px var(--glint),
+    0 2px 4px -2px var(--shadow),
+    0 12px 28px -16px var(--shadow);
+  min-width: 0;
+}
+.studio-shell :is(button, select, input) {
+  font-variant-numeric: tabular-nums;
+}
+.c80 .studio-shell button.primary {
+  background: linear-gradient(#ffffff15, transparent), var(--action);
+  box-shadow:
+    inset 0 1px #ffffff42,
+    inset 0 -1px #0002,
+    0 2px 5px var(--shadow);
+  color: var(--on-action);
+}
+.c80 .studio-shell button.primary:hover:enabled {
+  background: color-mix(in srgb, var(--action) 92%, white);
+  color: var(--on-action);
+}
+.c80 .studio-shell button.primary:disabled {
+  background: var(--well);
+  color: var(--dim);
+  box-shadow: none;
+  opacity: 0.68;
+}
+.c80 .studio-shell :is(.outline, .file, .profileOpen, .openBinding) {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  font-weight: 550;
+}
+.c80
+  .studio-shell
+  :is(.outline, .file, .profileOpen, .openBinding):hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.c80 .studio-shell nav {
+  background: var(--well);
+  box-shadow: inset 0 1px 3px var(--shadow);
+}
+.c80 .studio-shell nav button:not(.on) {
+  color: var(--dim);
+}
+.c80 .studio-shell nav button.on {
+  background: var(--card);
+  color: var(--accent);
+  box-shadow:
+    inset 0 1px var(--glint),
+    0 1px 4px var(--shadow);
+}
+.c80 .studio-shell dialog {
+  border-radius: 15px;
+  background-image: linear-gradient(165deg, var(--ambient), transparent 40%);
+  box-shadow:
+    inset 0 1px var(--glint),
+    0 25px 100px #0005;
+  max-height: 90vh;
+  overscroll-behavior: contain;
+}
+.c80 .studio-shell dialog::backdrop {
+  background: #0609148c;
+}
+.c80 .studio-shell [role='alert']:not(:empty) {
+  color: #a74613;
+}
+.c80.dark .studio-shell [role='alert']:not(:empty) {
+  color: #ffc498;
+}
+.c80 .studio-shell [role='status']:not(:empty):not(.c80-status) {
+  color: var(--accent);
+}
+.c80 .studio-shell :is(.keyboard, .lightBoard, .testPage) {
+  background:
+    radial-gradient(
+      ellipse at 50% 85%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(155deg, var(--glint), transparent 44%), var(--card);
+}
+.layerLabel {
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.c80 .studio-shell .case:has(.c80-board) {
+  border-radius: clamp(7px, 0.82vw, 14px);
+  background: linear-gradient(
+    115deg,
+    #bfc3cc,
+    #e7e9ef 32%,
+    #c2c6cf 78%,
+    #d9dce2
+  );
+  box-shadow:
+    inset 0 1px #fff,
+    inset 0 -2px 2px #555b6a44,
+    0 2px #a9adb8,
+    0 4px #848a96,
+    0 12px 20px -6px #090e203b;
+}
+.c80 .c80-board button[data-cap] b {
+  display: grid;
+  place-items: center;
+  white-space: normal;
+  padding: 1px;
+  font:
+    600 clamp(9px, 1.28cqw, 15px)/1.1 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+.c80 .c80-board button.long b {
+  font-size: clamp(8px, 1.06cqw, 13px);
+}
+.c80 .c80-board button[data-cap]:enabled:hover {
+  outline: 2px solid var(--action);
+  outline-offset: 0;
+}
+.c80:where(:not([data-theme='miku']))
+  .studio-shell
+  .case
+  button[data-cap][aria-pressed='true'] {
+  --face1: var(--selected-top);
+  --face2: var(--selected-bottom);
+  --rim: var(--selected-rim);
+  color: var(--on-action);
+  background: var(--selected-side);
+}
+.c80 .studio-shell .case button[data-cap]:disabled {
+  opacity: 0.85;
+}
+.c80 .studio-shell .case button.dirty::after {
+  box-shadow: 0 0 0 2px #fff9;
+  right: 6px;
+  top: 5px;
+}
+.c80 .studio-shell .keyboard .case {
+  margin-block: 18px 13px;
+  width: min(100%, max(665px, calc((100vh - 398px) * 2.56)));
+}
+.c80 .studio-shell .selection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+.c80 .studio-shell .selection h2 {
+  font-size: 21px;
+  margin: 0 0 6px;
+}
+.c80 .studio-shell .tabs {
+  gap: 5px;
+}
+.c80 .studio-shell .tabs button:not(.on) {
+  color: var(--dim);
+}
+.c80 .studio-shell .choices button {
+  background: var(--well);
+  border-color: var(--glint);
+  font-weight: 500;
+}
+.c80 .studio-shell .choices button:is(.on, :hover:enabled) {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.c80 .studio-shell .lightLayout {
+  grid-template-columns: minmax(0, 1fr) clamp(222px, 20.5vw, 284px);
+  gap: 14px;
+}
+.c80 .studio-shell .lightBoard .case {
+  width: min(100%, max(510px, calc((100vh - 400px) * 1.85)));
+}
+.c80 .studio-shell .lightBoard > .row > b {
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--dim);
+}
+.c80 .studio-shell .lightTools > .row {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.c80 .studio-shell .lightTools > .row > b {
+  font-size: 15px;
+}
+.c80 .studio-shell .lightLibrary .effectGrid button:not([aria-pressed='true']) {
+  background: var(--well);
+}
+.c80 .studio-shell .lightLibrary .effectGrid button {
+  border-radius: 9px;
+  padding-inline: 7%;
+  gap: 10px;
+}
+.c80 .studio-shell .lightLibrary .effectGrid button .desktopMark {
+  width: 12px;
+  position: absolute;
+  right: 6px;
+  top: 5px;
+  color: var(--dim);
+  opacity: 0.8;
+}
+.c80 .studio-shell .lightLibrary .effectGrid button.programCard {
+  padding-left: 5%;
+  gap: 7px;
+}
+.c80 .studio-shell .lightLibrary .effectGrid .programCard svg:first-child {
+  width: 34%;
+}
+.c80 .studio-shell .lightLibrary .effectGrid button.editPreset {
+  padding: 0;
+  background: transparent;
+}
+.c80 .studio-shell .testMetrics,
+.setupStats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-radius: 10px;
+  padding: 12px 0;
+  background: var(--well);
+  gap: 0;
+  font-variant-numeric: tabular-nums;
+}
+.c80 .studio-shell :is(.testMetrics, .setupStats) > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--dim);
+  font-size: 12px;
+  padding: 0 clamp(10px, 1.5vw, 22px);
+  white-space: normal;
+}
+.c80 .studio-shell :is(.testMetrics, .setupStats) > span + span {
+  border-left: 1px solid var(--line);
+}
+.c80 .studio-shell :is(.testMetrics, .setupStats) > span b {
+  font-size: clamp(15px, 1.36vw, 19px);
+  font-weight: 640;
+  letter-spacing: -0.2px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.c80 .studio-shell .testMetrics .rateEstimate b {
+  color: var(--accent);
+}
+.c80 .studio-shell .testPage .testMetrics + .case {
+  margin-top: 22px;
+  width: min(100%, max(650px, calc((100vh - 402px) * 2.52)));
+}
+.c80 .studio-shell .testPage progress {
+  height: 4px;
+  margin-top: 11px;
+}
+.c80 .studio-shell .testPage h2 {
+  font-size: 20px;
+}
+.c80 .studio-shell .testResults {
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.c80 .studio-shell .testSummary {
+  gap: 16px;
+}
+.setupStats {
+  margin: 16px 0;
+}
+.c80 .studio-shell .snapshotEmpty {
+  padding: 55px 8px;
+  border: 1px dashed var(--line);
+  background: var(--well);
+  border-radius: 10px;
+}
+.c80 .studio-shell .macroList {
+  gap: 4px;
+  padding-right: 12px;
+}
+.c80 .studio-shell .macroList button {
+  padding: 8px 10px;
+  font-weight: 550;
+}
+.c80 .studio-shell .macroBody progress {
+  appearance: none;
+  height: 5px;
+}
+.macroBody progress::-webkit-progress-bar {
+  background: var(--well);
+  border-radius: 8px;
+}
+.macroBody progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+.macroBody progress[aria-invalid='true']::-webkit-progress-value {
+  background: #e08a35;
+}
+.c80 .studio-shell .macroBody .sequence {
+  background: var(--well);
+  border: 1px solid var(--line);
+  min-height: 106px;
+}
+.c80
+  .studio-shell
+  :is(
+    .outline,
+    .file,
+    .profileOpen,
+    .openBinding,
+    .profileHubButton,
+    .theme,
+    .c80-status
+  ) {
+  box-shadow:
+    inset 0 1px var(--glint),
+    0 2px 4px -2px var(--shadow);
+}
+.c80
+  .studio-shell
+  :is(.testMetrics, .setupStats, .tabs label, .macroBody .sequence) {
+  box-shadow:
+    inset 0 1px 3px var(--shadow),
+    0 1px var(--glint);
+}
+.c80
+  .studio-shell
+  :is(.powerSwitch i, .setting input[type='checkbox']::before) {
+  box-shadow: 0 1px 3px #0004;
+}
+.c80 .studio-shell .themeSetting {
+  padding: 12px 0 16px;
+}
+.themePicker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.c80 .studio-shell .themePicker button {
+  display: grid;
+  gap: 6px;
+  padding: 5px 5px 7px;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--dim);
+}
+.c80 .studio-shell .themePicker button:is(:hover, [aria-pressed='true']) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.c80 .studio-shell .themePicker button[aria-pressed='true'] {
+  background: var(--soft);
+}
+.themeSample {
+  --sample-bg: #f1f2f8;
+  --sample-card: white;
+  --sample-action: #5846df;
+  border-radius: 6px;
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  gap: 5px;
+  height: 46px;
+  padding: 5px;
+  background: var(--sample-bg);
+  box-shadow: inset 0 0 0 1px #80889833;
+}
+[data-palette='dark'] .themeSample {
+  --sample-bg: #101116;
+  --sample-card: #292b38;
+  --sample-action: #a99dff;
+}
+[data-palette='miku'] .themeSample {
+  --sample-bg: linear-gradient(130deg, #79e6d5, #bdddfd 65%, #edf8fc);
+  --sample-action: #f63580;
+}
+[data-palette='miku'] .themeSample::before {
+  background: linear-gradient(#ffffffee 0 0) center 3px / 96% 7px no-repeat;
+}
+.themeSample::before,
+.themeSample i {
+  content: '';
+  border-radius: 3px;
+  background:
+    linear-gradient(var(--sample-action) 0 0) 50% 6px / 68% 5px no-repeat,
+    var(--sample-card);
+}
+.themeSample i {
+  background:
+    linear-gradient(var(--sample-action) 0 0) 85% 80% / 36% 6px no-repeat,
+    linear-gradient(#919aaf66 0 0) 22% 25% / 66% 3px no-repeat,
+    linear-gradient(#919aaf4d 0 0) 14% 43% / 46% 3px no-repeat,
+    var(--sample-card);
+}
+.c80 .studio-shell .settingsNav {
+  grid-column: 1/-1;
+  justify-self: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 5px;
+  gap: 3px;
+}
+.c80 .studio-shell .settingsNav button {
+  padding: 8px 17px;
+}
+.c80 .studio-shell .settingsNav button.on {
+  background: var(--soft);
+  box-shadow: none;
+}
+.settingsGrid[data-category] > .surface {
+  display: none;
+}
+.settingsGrid[data-category='0'] > :is(.windowSettings, .appearanceSettings),
+.settingsGrid[data-category='1'] > :is(.firmwarePanel, .deviceInfo),
+.settingsGrid[data-category='2'] > :is(.libraryPanel, .ruleSettings) {
+  display: block;
+}
+.settingsGrid[data-category='3'] > .aboutPanel {
+  display: flex;
+}
+.deviceDetails summary {
+  cursor: pointer;
+  padding: 14px 0;
+  color: var(--dim);
+}
+.deviceDetails summary:hover {
+  color: var(--accent);
+}
+@media (max-width: 1140px) {
+  .c80 .studio-shell aside {
+    padding-inline: 8px;
+  }
+  .c80 .studio-shell aside button {
+    gap: 9px;
+    padding-inline: 10px;
+  }
+  .c80 .studio-shell .brand {
+    font-size: 17px;
+    padding-left: 3px;
+  }
+  .c80 .studio-shell main {
+    padding-inline: 15px;
+  }
+  .c80 .studio-shell .edit {
+    grid-template-columns: 19% minmax(0, 1fr);
+  }
+  .c80 .studio-shell .tabs button {
+    padding-inline: 6px;
+  }
+  .c80 .studio-shell .lightLibrary .effectGrid button {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .c80 .studio-shell .lightLibrary .effectGrid button .desktopMark {
+    width: 10px;
+    top: 3px;
+    right: 4px;
+  }
+  .c80 .studio-shell .lightLibrary .effectGrid .programCard svg:first-child {
+    width: 30%;
+  }
+}
+@media (max-height: 760px) {
+  .c80 .studio-shell .testMetrics {
+    padding: 8px 0;
+    margin-top: 10px;
+  }
+  .c80 .studio-shell .testPage .testMetrics + .case {
+    margin-block: 15px 18px;
+  }
+  .c80 .studio-shell .keyboard .case {
+    margin-block: 12px 9px;
+  }
+  .c80 .studio-shell .lightTools > .row {
+    padding-bottom: 6px;
+  }
+}

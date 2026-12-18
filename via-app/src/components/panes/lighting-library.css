@@ -1,0 +1,120 @@
+.studio-shell .managePresets {
+  margin-left: auto;
+}
+.studio-shell .lightingDialog {
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  max-width: calc(100vw - 32px);
+}
+.studio-shell .lightingDialog.manageLighting {
+  width: 550px;
+}
+.studio-shell .lightingDialog form > label:not(.replacePreset) {
+  margin: 16px 0;
+  display: grid;
+  gap: 8px;
+  background: transparent;
+  color: var(--ink);
+  padding: 0;
+}
+.studio-shell .lightingDialog .replacePreset {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  background: transparent;
+  padding: 0;
+  margin-bottom: 12px;
+  cursor: pointer;
+}
+.studio-shell .lightingDialog :is(input:not([type='checkbox']), select) {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font: inherit;
+  color: var(--ink);
+}
+.studio-shell .lightingDialog input[type='search'] {
+  margin-top: 14px;
+}
+.studio-shell .lightingDialog input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.studio-shell .lightingDialog .row button {
+  padding: 9px 14px;
+  font-size: 14px;
+}
+.studio-shell .lightingDialog > .row button[aria-label='关闭'] {
+  font-size: 20px;
+  color: var(--dim);
+  padding: 2px 8px;
+}
+.studio-shell .lightingDialog .actions {
+  margin-top: 20px;
+}
+.studio-shell .lightingDialog .row .danger {
+  color: #c6383c;
+}
+.dark .studio-shell .lightingDialog .row .danger {
+  color: #ffa19c;
+}
+.studio-shell .lightingDialog p {
+  overflow-wrap: anywhere;
+}
+.studio-shell .lightingDialog [role='alert'],
+.studio-shell .shelfNotice,
+.studio-shell .ruleSettings [role='alert'] {
+  border-left: 3px solid #d8912e;
+  padding-left: 12px;
+  margin-top: 10px;
+  color: var(--ink);
+}
+.sceneInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.lightingDialog form .sceneInfo {
+  background: var(--bg);
+  padding: 14px;
+  border-radius: 10px;
+}
+.lightingDialog .reviewList .sceneInfo {
+  margin-top: 5px;
+}
+.sceneInfo svg {width:54px;flex:none;display:block;}
+.ruleRows {
+  max-height: 44vh;
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+.studio-shell .ruleRows .setting {
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.ruleRows .ruleName {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.ruleRows .ruleName span {
+  display: block;
+  margin-top: 3px;
+  color: var(--dim);
+}
+.studio-shell .ruleRows .setting label {
+  background: transparent;
+  color: var(--ink);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 4px;
+}
+.studio-shell .presetPages {
+  font-variant-numeric: tabular-nums;
+  margin-top: 6px;
+}

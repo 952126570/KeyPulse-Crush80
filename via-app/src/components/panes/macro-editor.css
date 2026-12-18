@@ -1,0 +1,125 @@
+.studio-shell .macroBody {
+  min-width: 0;
+}
+.studio-shell .macroBody .row {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.studio-shell .macroBody .macroActions {
+  gap: 5px;
+  margin: 6px 0;
+}
+.macroActions span {
+  color: var(--dim);
+  padding-left: 6px;
+}
+.studio-shell .macroActions button {
+  padding: 7px 11px;
+}
+.studio-shell .macroBody .sequence {
+  align-content: flex-start;
+  min-height: 96px;
+  max-height: 144px;
+  margin: 0;
+  padding: 12px;
+  gap: 7px;
+}
+.macroBody .sequence > span {
+  margin: auto;
+  color: var(--dim);
+  padding-top: 22px;
+}
+.studio-shell .macroBody .sequence button {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 7px 10px;
+  max-width: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.macroBody .sequence button span {
+  font:
+    12px Consolas,
+    monospace;
+  color: var(--dim);
+  margin-right: 8px;
+}
+.macroBody .sequence [data-kind='delay'] {
+  color: var(--accent);
+}
+.studio-shell .macroBody .sequence button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--soft);
+  color: var(--accent);
+}
+.studio-shell .macroBody .macroInsert {
+  margin: 10px 0 16px;
+}
+.studio-shell .macroInsert label {
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+}
+.studio-shell .macroInsert label input {
+  width: 100px;
+  font: inherit;
+}
+.studio-shell .macroInsert label input[type='number'] {
+  width: 62px;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+.studio-shell .macroBody textarea {
+  min-height: 76px;
+  margin: 5px 0 8px;
+}
+.studio-shell .macroBody textarea[aria-invalid='true'] {
+  border-color: #d47732;
+}
+.studio-shell .macroBody .foot [role='alert'] {
+  color: #aa381d;
+}
+.dark .studio-shell .macroBody .foot [role='alert'] {
+  color: #ffb696;
+}
+.studio-shell .macroBody .foot > :first-child {
+  flex: 1;
+  min-width: 100px;
+  overflow-wrap: anywhere;
+}
+.studio-shell .macroBody progress {
+  display: block;
+  width: 100%;
+  margin: 5px 0 10px;
+  height: 6px;
+}
+.studio-shell .macroBody progress[aria-invalid='true'] {
+  accent-color: #d47732;
+}
+.studio-shell .macroReview pre {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 20vh;
+  overflow: auto;
+  color: var(--ink);
+  user-select: text;
+}
+.studio-shell .macroReview p {
+  color: var(--dim);
+}
+@media (max-width: 1140px) {
+  .studio-shell .macroPage {
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: 16px;
+  }
+  .studio-shell .macroList button {
+    padding-inline: 8px;
+  }
+  .studio-shell .macroBody button {
+    padding-inline: 10px;
+  }
+}

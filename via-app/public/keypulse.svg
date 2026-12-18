@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#8ff4df"/><stop offset=".45" stop-color="#39c5bb"/>
+      <stop offset=".85" stop-color="#076fd2"/><stop offset="1" stop-color="#0055a7"/>
+    </linearGradient>
+    <linearGradient id="cap" x1=".18" y1="0" x2=".78" y2="1">
+      <stop stop-color="#62e7da"/><stop offset=".38" stop-color="#39c5bb"/>
+      <stop offset="1" stop-color="#008bcc"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#e1fff9"/><stop offset="1" stop-color="#7cfff1" stop-opacity=".35"/>
+    </linearGradient>
+    <path id="pulse" d="M50 118H85L112 65L143 163L168 118H206" fill="none" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <path fill="url(#rim)" d="M71 12H185Q229 12 235 58L248 184Q253 243 197 243H59Q3 243 8 184L21 58Q27 12 71 12Z"/>
+  <rect x="22" y="13" width="212" height="201" rx="49" fill="url(#cap)" stroke="url(#edge)" stroke-width="3"/>
+  <path d="M130 219h45l-8 17h-45zm55 0h20l-8 17h-20z" fill="#ff3882"/>
+  <use href="#pulse" transform="translate(0 4)" stroke="#00555c" opacity=".34"/>
+  <use href="#pulse" stroke="#fff"/>
+</svg>

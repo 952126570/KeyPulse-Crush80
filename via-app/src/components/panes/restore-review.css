@@ -1,0 +1,115 @@
+.studio-shell .restoreTop h2 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 17px;
+}
+.studio-shell .restoreReview .reviewList {
+  max-height: clamp(210px, 39vh, 500px);
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  margin: 14px -6px 12px;
+  padding: 0 6px;
+}
+.studio-shell .restoreReview label {
+  cursor: pointer;
+  color: var(--ink);
+  padding: 10px 12px;
+  outline-offset: -2px;
+}
+.studio-shell .restoreReview input {
+  margin: 0;
+  cursor: pointer;
+  flex: none;
+  accent-color: var(--accent);
+}
+.studio-shell .restoreGroup {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  font-size: 14px;
+  gap: 12px;
+}
+.restoreGroup span {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.studio-shell .restoreGroup,
+.studio-shell .restoreLine {
+  display: grid;
+  grid-template-columns: 18px minmax(112px, 0.55fr) minmax(0, 1fr) 20px minmax(
+      0,
+      1fr
+    );
+  min-height: 44px;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.studio-shell .restoreGroup {
+  background: var(--bg);
+}
+.studio-shell .restoreLine {
+  background: transparent;
+  scroll-margin-top: 46px;
+}
+.restoreGroup b span {
+  font-weight: 400;
+  margin-left: 4px;
+}
+.studio-shell .restoreLine:hover {
+  background: var(--soft);
+}
+.restoreLine span {
+  color: var(--dim);
+  white-space: pre-wrap;
+  max-height: 8em;
+  overflow: auto;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+}
+.restoreLine span:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+.restoreLine:has(input:checked) span:last-child,
+.restoreFooter b {
+  color: var(--accent);
+}
+.restoreLine span i {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  vertical-align: -2px;
+}
+.restoreReview .restoreFooter {
+  margin-top: 14px;
+}
+.restoreReview .restoreScope {
+  margin: 18px 0;
+  line-height: 1.8;
+  background: var(--bg);
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  border-radius: 10px;
+  max-height: 25vh;
+  overflow: auto;
+}
+.restoreReview p[role='alert'] {
+  color: var(--ink);
+  border-left: 3px solid #d8912e;
+  padding-left: 12px;
+}
+.restoreReview .restoreConfirm {
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+}
+.studio-shell .restoreRecord {
+  flex-wrap: wrap;
+}
+.restoreRecord span {
+  font-variant-numeric: tabular-nums;
+  color: var(--dim);
+}

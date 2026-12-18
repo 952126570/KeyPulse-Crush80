@@ -1,0 +1,6 @@
+# Unused upstream font binaries are not required for the desktop build.
+via-app/public/fonts export-ignore
+via-app/public/fonts/** export-ignore
+# Vite emits this file byte-for-byte, including checkout line endings.
+via-app/public/keypulse.svg text eol=lf
+scripts/licenses/*.txt text eol=lf

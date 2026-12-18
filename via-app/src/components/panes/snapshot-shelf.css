@@ -1,0 +1,77 @@
+.snapshotShelf .snapshotCount,
+.snapshotInfo div + div {
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.snapshotShelf .snapshotEmpty {
+  text-align: center;
+  padding: 22px 0;
+}
+.studio-shell .snapshotRow {
+  flex-wrap: wrap;
+  padding: 14px 0;
+}
+.snapshotInfo {
+  min-width: 0;
+  flex: 1 1 240px;
+}
+.snapshotInfo div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.snapshotInfo div + div {
+  margin-top: 5px;
+  flex-wrap: wrap;
+  row-gap: 3px;
+  font-size: 13px;
+}
+.snapshotInfo b {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 15px;
+}
+.snapshotInfo span {
+  background: var(--soft);
+  color: var(--accent);
+  border-radius: 5px;
+  font-size: 13px;
+  flex: none;
+  padding: 2px 7px;
+}
+.studio-shell .snapshotRow .row {
+  gap: 3px;
+}
+.studio-shell .snapshotRow .row button {
+  padding: 8px 12px;
+}
+.studio-shell .snapshotDialog {
+  max-width: calc(100vw - 48px);
+  overflow-wrap: anywhere;
+}
+.studio-shell .snapshotDialog :is(.snapshotTitle, select) {
+  display: block;
+  width: 100%;
+  margin: 18px 0;
+}
+.studio-shell .snapshotDialog label {
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  color: var(--ink);
+}
+.studio-shell .snapshotDialog input[type='checkbox'] {
+  accent-color: var(--accent);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+.snapshotDialog .row {
+  margin-top: 22px;
+}
+.snapshotShelf [role='alert'] {
+  border-left: 3px solid #d8912e;
+  padding-left: 12px;
+  margin-top: 14px;
+}

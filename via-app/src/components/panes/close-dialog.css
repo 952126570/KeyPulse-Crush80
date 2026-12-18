@@ -1,0 +1,112 @@
+.studio-shell dialog.closeDialog {
+  --danger: #cf4455;
+  width: min(402px, 94vw);
+  padding: 20px 23px;
+  border-radius: 20px;
+  box-shadow:
+    0 24px 80px #090c2438,
+    0 4px 16px #090c2414;
+}
+.dark .studio-shell dialog.closeDialog {
+  --danger: #ff8895;
+}
+.studio-shell dialog.closeDialog::backdrop {
+  background: rgb(15 18 37 / 40%);
+  backdrop-filter: blur(4px);
+}
+.closeHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+}
+.studio-shell .closeHeading h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: 0;
+}
+.studio-shell .closeDialog button svg {
+  margin: 0;
+  width: 18px;
+  height: 18px;
+}
+.studio-shell .closeHeading button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--dim);
+}
+.studio-shell .closeDialog .closeOption {
+  --tone: var(--accent);
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42px 1fr 18px;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink);
+  font-size: 15px;
+  transition:
+    background 140ms,
+    border-color 140ms;
+}
+.studio-shell .closeDialog [data-action='exit'] {
+  --tone: var(--danger);
+  margin-top: 10px;
+}
+.studio-shell
+  .closeDialog
+  .closeOption:is(:hover:not(:disabled), :focus-visible) {
+  background: color-mix(in srgb, var(--tone) 5%, var(--card));
+  border-color: color-mix(in srgb, var(--tone) 65%, var(--line));
+  color: var(--ink);
+  outline: none;
+}
+.closeOption > svg {
+  color: var(--dim);
+}
+.closeGlyph {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 11%, var(--card));
+}
+.studio-shell .closeDialog .closeGlyph svg {
+  width: 23px;
+  height: 23px;
+}
+.studio-shell .closeOption small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--dim);
+}
+.studio-shell .closeDialog label {
+  width: fit-content;
+  margin: 18px 0 0;
+  gap: 8px;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 13px;
+}
+.studio-shell .closeDialog input[type='checkbox'] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.closeDialog [role='alert'] {
+  color: var(--danger);
+  margin-top: 10px;
+}

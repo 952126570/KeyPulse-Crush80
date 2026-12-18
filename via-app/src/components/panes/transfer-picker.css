@@ -1,0 +1,64 @@
+.studio-shell .transferPicker .reviewList {
+  margin: 8px 0 0;
+  max-height: 34vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+}
+.studio-shell .transferPicker .reviewList .row {
+  gap: 14px;
+  padding: 10px 4px;
+}
+.transferPicker .reviewList .row:last-child {
+  border: 0;
+}
+.transferPicker .reviewList span,
+.transferPicker time {
+  flex: none;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+.transferPicker .reviewList span {
+  width: 4.5em;
+}
+.transferPicker b {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.transferPicker i,
+.transferRoute {
+  color: var(--accent);
+  background: var(--soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-style: normal;
+}
+.transferPicker i {
+  margin-right: 8px;
+  font-size: 13px;
+}
+.transferTarget bdi {
+  display: block;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+.transferTarget b {
+  color: var(--ink);
+}
+.studio-shell .backupActions,
+.studio-shell .restoreTop {
+  flex-wrap: wrap;
+}
+.studio-shell .restoreTop h2 {
+  flex: 1 1 120px;
+}
+.studio-shell .backupActions button[aria-expanded='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.studio-shell .profileDialog .transferOpen {
+  margin-top: 10px;
+  color: var(--accent);
+}

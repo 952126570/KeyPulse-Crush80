@@ -1,0 +1,564 @@
+.studio-shell {
+  display: grid;
+  grid-template-columns: 152px minmax(0, 1fr);
+  height: 100%;
+  overflow: auto;
+}
+.studio-shell * {
+  box-sizing: border-box;
+}
+.studio-shell :is(button, input) {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  letter-spacing: normal;
+}
+.studio-shell button {
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 9px 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.studio-shell button:hover:not(:disabled),
+.studio-shell button.on {
+  background: var(--soft);
+  color: var(--accent);
+}
+.studio-shell button:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+.studio-shell button:focus-visible,
+.studio-shell label:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.studio-shell button svg {
+  margin-right: 8px;
+}
+.studio-shell aside {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--card);
+  border-right: 1px solid var(--line);
+  padding: 0 12px 22px;
+}
+.studio-shell aside button {
+  text-align: left;
+  padding: 13px;
+}
+.studio-shell aside button svg {
+  width: 18px;
+  margin-right: 11px;
+}
+.studio-shell .bottom {
+  margin-top: auto;
+}
+.studio-shell .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 9px;
+  min-height: 82px;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
+}
+
+.studio-shell main {
+  min-width: 0;
+  width: min(100%, 1360px);
+  padding: 0 clamp(18px, 2.3vw, 40px) 18px;
+  margin: auto;
+  align-self: start;
+  margin-top: 0;
+}
+.studio-shell :is(header, .row, nav, .tabs, label, .hint) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.studio-shell header {
+  height: 82px;
+  gap: 18px;
+}
+.studio-shell h1,
+.studio-shell h2 {
+  font:
+    700 28px/1.2 'Segoe UI',
+    'Microsoft YaHei UI',
+    sans-serif;
+  letter-spacing: -0.6px;
+  color: inherit;
+  margin: 0;
+}
+.studio-shell h2 {
+  font-size: 21px;
+  margin: 8px 0;
+}
+.studio-shell .end {
+  margin-left: auto;
+}
+.studio-shell small,
+.studio-shell .caption,
+.c80-status {
+  font-size: 13px;
+  color: var(--dim);
+}
+.c80-status i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  background: #22bb83;
+  border-radius: 100%;
+}
+.c80-status.wait i {
+  background: #db9734;
+}
+.studio-shell .theme {
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.studio-shell .surface {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--card);
+  padding: 18px 22px;
+  box-shadow: 0 3px 12px #25365804;
+}
+.studio-shell nav {
+  background: var(--bg);
+  padding: 4px;
+  border-radius: 10px;
+  gap: 2px;
+}
+.studio-shell nav:empty {
+  display: none;
+}
+.studio-shell nav button {
+  font-size: 13px;
+  padding: 6px 15px;
+}
+.studio-shell nav button.on {
+  background: var(--card);
+  box-shadow: 0 1px 5px var(--shadow);
+}
+.studio-shell .case {
+  width: min(100%, max(700px, calc((100vh - 411px) * 2.62)));
+  margin: 18px auto 10px;
+  background: var(--base);
+  border-radius: 15px;
+  padding: 1.3%;
+  box-shadow:
+    inset 0 1px 2px #ffffff65,
+    0 4px var(--edge),
+    0 12px 22px var(--shadow);
+}
+.c80-board {
+  position: relative;
+  aspect-ratio: 18.25/6.35;
+  container-type: inline-size;
+}
+.studio-shell .dirty:after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  background: #ff9946;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.studio-shell footer {
+  margin-top: 16px;
+}
+.studio-shell .edit {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  gap: 20px;
+}
+.studio-shell .selection {
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+  overflow-wrap: anywhere;
+}
+.studio-shell .tabs {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.studio-shell .tabs button {
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.studio-shell label {
+  background: var(--bg);
+  padding: 7px 11px;
+  border-radius: 8px;
+  color: var(--dim);
+}
+.studio-shell input {
+  width: 137px;
+  outline: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--ink);
+  user-select: text;
+}
+.studio-shell input::placeholder {
+  color: var(--dim);
+}
+.studio-shell .choices {
+  display: flex;
+  align-content: start;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  max-height: 79px;
+  overflow: auto;
+  padding: 2px;
+}
+.studio-shell .choices button {
+  border: 1px solid var(--line);
+  font-size: 13px;
+  padding: 7px 11px;
+}
+.studio-shell .foot {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.studio-shell .foot small {
+  overflow-wrap: anywhere;
+}
+.studio-shell .hint {
+  justify-content: center;
+  color: var(--dim);
+  min-height: 104px;
+}
+.studio-shell dialog {
+  background: var(--card);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: 470px;
+  padding: 24px;
+}
+.studio-shell dialog::backdrop {
+  background: #080e21aa;
+}
+.studio-shell .reviewList {
+  margin: 18px 0;
+  max-height: 44vh;
+  overflow: auto;
+}
+.studio-shell .reviewList .row {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+@media (max-height: 820px) {
+  .studio-shell header,
+  .studio-shell .brand {
+    height: 65px;
+    min-height: 65px;
+  }
+  .studio-shell .surface {
+    padding: 13px 18px;
+  }
+  .studio-shell footer {
+    margin-top: 12px;
+  }
+  .studio-shell .case {
+    margin: 12px auto 9px;
+    width: min(100%, max(690px, calc((100vh - 390px) * 2.6)));
+  }
+  .studio-shell .foot {
+    margin-top: 10px;
+    padding-top: 9px;
+  }
+  .studio-shell .choices {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 1140px) {
+  .studio-shell {
+    grid-template-columns: 134px minmax(0, 1fr);
+  }
+  .studio-shell aside {
+    padding-inline: 7px;
+  }
+  .studio-shell main {
+    padding-inline: 16px;
+  }
+  .studio-shell .choices button {
+    padding: 6px 8px;
+  }
+  .studio-shell .edit {
+    gap: 12px;
+  }
+  .studio-shell .tabs button {
+    padding-inline: 8px;
+  }
+}
+.studio-shell aside button {
+  color: var(--dim);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.studio-shell aside button.on {
+  font-weight: 650;
+}
+.studio-shell .brand {
+  letter-spacing: -0.5px;
+  gap: 7px;
+  padding-left: 4px;
+  font-size: 17px;
+  font-weight: 750;
+}
+.studio-shell .surface {
+  border-radius: 15px;
+  box-shadow: 0 3px 10px #181c3503;
+}
+.studio-shell header {
+  gap: 13px;
+  height: clamp(66px, 9vh, 86px);
+}
+.studio-shell header h1 {
+  font-size: 23px;
+  font-weight: 650;
+}
+.studio-shell header .crumb {
+  margin-left: auto;
+  border: 0;
+  padding: 0;
+  font-size: 15px;
+}
+.studio-shell header .theme {
+  margin-left: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+}
+.studio-shell .c80-status {
+  font-size: 12px;
+}
+/* Silver anodized shell and white caps are independent of the app theme. */
+.studio-shell .case:has(.c80-board) {
+  padding: 1.95% 1.22% 1.68% 1.48%;
+  border-radius: 10px;
+  border: 1px solid #a9aeb7;
+  background: linear-gradient(
+    110deg,
+    #c4c8ce,
+    #e1e4e8 32%,
+    #c3c7cf 78%,
+    #d7dbe1
+  );
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 0 0 2px #f6f7f966,
+    inset 0 -2px 2px #7c828f55,
+    0 2px 0 #a3a8b2,
+    0 4px 0 #868c97,
+    0 13px 18px -5px #10172c45;
+}
+.studio-shell .c80-board::before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 95%;
+  top: 58.2%;
+  width: 4.15%;
+  height: 5.4%;
+  background: center/contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 26'%3E%3Cg fill='%23585b63'%3E%3Ccircle cx='4' cy='13' r='2.6'/%3E%3Ccircle cx='68' cy='13' r='2.6'/%3E%3C/g%3E%3Cpath d='M11 13H24L31 3L39 23L45 13H61' fill='none' stroke='%236b6e77' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  filter: drop-shadow(0 1px 0 #ffffff99);
+}
+.studio-shell .case .c80-board [data-cap] {
+  position: absolute;
+  padding: 0;
+  overflow: visible;
+  display: block;
+  border: 0;
+  background: linear-gradient(115deg, #c7c5c1, #e8e6e1 42%, #bcbab9);
+  border-radius: 0.52cqw;
+  box-shadow:
+    0 1px 2px 1px #25232a99,
+    inset 0 -1px 1px #817e79;
+  color: #242326;
+}
+.studio-shell
+  .case
+  .c80-board
+  [data-cap]:is([data-cap='Space'], [data-cap='Esc'], [data-cap='Enter']) {
+  --face1: #434246;
+  --face2: #343338;
+  --rim: #ffffff18;
+  background: #262529;
+  color: #faf9f6;
+  box-shadow: 0 1px 2px 1px #16151b;
+}
+.c80-board [data-cap] b {
+  position: absolute;
+  inset: 2% 0.48cqw 13%;
+  padding: 0.38cqw 0 0 0.45cqw;
+  background: linear-gradient(
+    165deg,
+    var(--face1, #fffefa),
+    var(--face2, #f4f3ef)
+  );
+  border-radius: 0.43cqw;
+  box-shadow:
+    inset 0 0 0 1px var(--rim, #ffffff94),
+    0 1px 2px #0002;
+  font:
+    650 1.15cqw/1.06 'Segoe UI',
+    sans-serif;
+  white-space: pre;
+  text-align: left;
+  letter-spacing: 0;
+}
+.c80-board [data-cap]:is([data-cap='F'], [data-cap='J']) b:after {
+  content: '';
+  position: absolute;
+  bottom: 9%;
+  left: 36%;
+  width: 28%;
+  height: 1px;
+  background: #cbc9c6;
+  box-shadow: 0 1px white;
+}
+.c80-board [data-cap]:is([data-cap='Tab'], [data-cap='Backspace']) b {
+  font-size: 1.12cqw;
+}
+.c80-board
+  [data-cap]:is(
+    [data-cap='Insert'],
+    [data-cap='Delete'],
+    [data-cap='Scroll'],
+    [data-cap='ScrLk'],
+    [data-cap='Ins'],
+    [data-cap='Del'],
+    [data-cap='Home'],
+    [data-cap='Pause'],
+    [data-cap='Menu']
+  )
+  b {
+  font-size: 1.04cqw;
+  padding-left: 0.27cqw;
+}
+.c80-board
+  [data-cap]:is([data-cap='↑'], [data-cap='↓'], [data-cap='←'], [data-cap='→'])
+  b {
+  font-size: 1.85cqw;
+  padding: 0;
+  text-align: center;
+}
+.c80-board [data-cap][data-letter] b {
+  font-size: 1.66cqw;
+  padding-top: 0.16cqw;
+}
+.c80-board [data-cap][style*='background:'] b {
+  background: transparent;
+  box-shadow: none;
+}
+.studio-shell .profileDialog form {
+  margin: 18px 0 10px;
+}
+.studio-shell .profileDialog input {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 10px;
+}
+.studio-shell .profileDialog b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.studio-shell .profileDialog h3 {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: var(--dim);
+}
+.studio-shell .profileDialog .row button {
+  white-space: nowrap;
+}
+.studio-shell .tabs button {
+  white-space: nowrap;
+}
+.studio-shell .choices .vendorChoice {
+  min-width: 86px;
+}
+.studio-shell .tabs label input {
+  width: clamp(96px, 10vw, 137px);
+}
+.studio-shell .foot .statusWarn {
+  color: var(--ink);
+}
+.studio-shell header .storageRetry {
+  border: 1px solid #d8912e80;
+  background: #d8912e18;
+  color: var(--ink);
+  padding: 7px 11px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.studio-shell .profileDialog {
+  width: min(600px, 90vw);
+}
+.studio-shell .profileDialog .reviewList .row {
+  flex-wrap: wrap;
+}
+.studio-shell .keyWarnings {
+  padding: 10px 14px;
+  border-left: 3px solid #d8912e;
+  background: #d8912e16;
+  border-radius: 6px;
+  max-height: 20vh;
+  overflow: auto;
+  line-height: 1.65;
+  font-size: 14px;
+}
+.studio-shell .featureRead {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+.studio-shell .draftPrompt {
+  min-height: 108px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.studio-shell .draftPrompt h2 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+.studio-shell .draftPrompt span {
+  color: var(--dim);
+}
+.studio-shell .draftMark {
+  color: var(--accent);
+  background: var(--soft);
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+.studio-shell .draftDot {
+  position: absolute;
+  right: 10px;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}

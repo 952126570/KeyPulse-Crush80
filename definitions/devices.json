@@ -1,0 +1,18 @@
+[
+  {
+    "model": "Crush 80 RGB",
+    "vendorId": "320F",
+    "productId": "5055",
+    "connection": "USB",
+    "firmwareTarget": "键盘",
+    "firmware": {"CA2D85DC": "RGB · 2026-06-18"}
+  },
+  {
+    "model": "Crush 80 RGB",
+    "vendorId": "320F",
+    "productId": "5088",
+    "connection": "2.4G",
+    "firmwareTarget": "2.4G 接收器",
+    "firmware": {"E0CA87D4": "V0101 · 2025-07-03"}
+  }
+]

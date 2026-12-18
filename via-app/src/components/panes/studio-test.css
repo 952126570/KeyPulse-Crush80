@@ -1,0 +1,138 @@
+.studio-shell .testPage {
+  font-variant-numeric: tabular-nums;
+}
+.studio-shell .testPage .row {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.studio-shell .testPage h2 {
+  min-width: 84px;
+  margin: 0;
+}
+.testPage .delayLabel {
+  color: var(--dim);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.testPage .delayLabel b {
+  margin-left: 4px;
+  color: var(--ink);
+}
+.testPage .capReading {
+  position: absolute;
+  right: 0.7cqw;
+  bottom: 19%;
+  font:
+    650 min(1.22cqw, 6.7cqw / (var(--digits) - 0.5))/1 'Segoe UI',
+    sans-serif;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.045em;
+  pointer-events: none;
+}
+.testPage .capReading[data-stacked] {
+  font-size: min(1.06cqw, 4.5cqw / (var(--digits) - 0.5));
+  bottom: 17%;
+}
+.testPage [data-cap]:is([data-cap='F'], [data-cap='J']) .capReading {
+  bottom: 26%;
+}
+.studio-shell .testPage progress {
+  display: block;
+  margin: 14px 0 0;
+  height: 6px;
+  appearance: none;
+}
+.testPage progress::-webkit-progress-bar {
+  background: var(--bg);
+  border-radius: 8px;
+}
+.testPage progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 8px;
+}
+.studio-shell .testPage .case {
+  width: min(100%, max(670px, calc((100vh - 365px) * 2.45)));
+  margin: 22px auto 25px;
+}
+.testMetrics {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--dim);
+}
+.testMetrics span {
+  white-space: nowrap;
+}
+.testMetrics b {
+  margin-left: 4px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.testMetrics .rateEstimate b {
+  color: var(--accent);
+}
+.studio-shell .testPage .testMetrics + .case {
+  margin-top: 14px;
+}
+.studio-shell .testPage nav button {
+  padding: 6px 11px;
+  font-weight: 500;
+}
+.testSummary > span,
+.testResults .row > span {
+  color: var(--dim);
+}
+.testSummary > b {
+  color: var(--accent);
+}
+.testResults {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 14px;
+}
+.testChips {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  max-height: clamp(88px, calc(100vh - 650px), 132px);
+  overflow: auto;
+}
+.testChips > span {
+  padding: 6px 10px;
+  font-size: 13px;
+  background: var(--bg);
+  border-radius: 7px;
+}
+.flaggedKeys > span {
+  background: #fcf1df;
+  color: #844310;
+}
+.dark .flaggedKeys > span {
+  background: #392b21;
+  color: #f6c48d;
+}
+.flaggedKeys b {
+  margin-right: 6px;
+}
+@media (max-width: 1150px) {
+  .studio-shell .testPage .row {
+    gap: 9px;
+  }
+  .studio-shell .testPage nav button {
+    padding-inline: 8px;
+  }
+}
+
+.studio-shell .testReport pre {
+  white-space: pre-wrap;
+  user-select: text;
+  line-height: 1.75;
+  font: inherit;
+  max-width: 54ch;
+  overflow-wrap: anywhere;
+}

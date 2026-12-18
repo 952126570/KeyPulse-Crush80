@@ -1,0 +1,105 @@
+.studio-shell dialog.bindingDialog {
+  width: min(544px, calc(100vw - 36px));
+  max-height: calc(100vh - 40px);
+  box-shadow: 0 24px 80px #060e2840;
+}
+.bindingDialog > .row b,
+.bindingFields span {
+  color: var(--dim);
+}
+.studio-shell .bindingDialog nav {
+  margin: 18px 0 22px;
+  flex-wrap: wrap;
+}
+.studio-shell .bindingDialog nav button {
+  flex: 1;
+  padding: 9px 10px;
+}
+.bindingFields {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-height: 108px;
+}
+.studio-shell .bindingFields label {
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  gap: 20px;
+}
+.studio-shell .bindingFields input,
+.studio-shell .bindingFields label select {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  font:
+    15px/1.6 Consolas,
+    'Microsoft YaHei UI',
+    monospace;
+  color: var(--ink);
+  border: 0;
+  outline: none;
+}
+.bindingFields select {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--card);
+  padding: 8px;
+  border-radius: 8px;
+}
+.bindingFields option {
+  background: var(--card);
+  color: var(--ink);
+}
+.studio-shell .bindingFields label select {
+  padding: 0;
+}
+.studio-shell .bindingFields button {
+  border: 1px solid var(--line);
+  padding: 8px 16px;
+}
+.studio-shell .bindingFields button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.bindingMods button {
+  flex: 1;
+}
+.bindingLayers {
+  flex-wrap: wrap;
+}
+.bindingResult {
+  padding: 14px 16px;
+  margin: 18px 0;
+  border-radius: 12px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+  color: var(--dim);
+}
+.bindingResult strong {
+  color: var(--accent);
+}
+.bindingResult code {
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  color: var(--ink);
+}
+.bindingResult .row > * {
+  min-width: 0;
+}
+.bindingResult .row > .end {
+  flex: none;
+}
+.bindingResult [role='alert'] {
+  color: #a53518;
+}
+.dark .bindingResult [role='alert'] {
+  color: #ffc2a5;
+}
+.bindingResult .row + [role='alert'] {
+  margin-top: 8px;
+}
